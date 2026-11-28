@@ -1,0 +1,151 @@
+{
+  "site": {
+    "title": "Samarth Kamble",
+    "description": "Software Engineer — Backend, AI Applications & Distributed Systems"
+  },
+  "profile": {
+    "name": "Samarth Kamble",
+    "initials": "SK",
+    "username": "samarth",
+    "role": "Software Engineer",
+    "summary": "Software Engineer focused on backend and AI application development, with hands-on experience building LLM-powered platforms, RAG pipelines, and scalable distributed systems.",
+    "intro": [
+      "I'm a B.Tech Information Technology graduate from Vishwakarma Institute of Technology, Pune (CGPA: 8.08/10), experienced with Python, Java, TypeScript, Node.js, SQL, REST APIs, and modern backend architectures.",
+      "I have a strong foundation in database design, system design, authentication, and Microsoft Azure cloud deployment, with an emphasis on building reliable, production-quality software."
+    ],
+    "focus": ["Backend Systems", "AI / RAG", "Distributed Systems"],
+    "careerStart": "2026-09",
+    "email": "kamblesamarth04@gmail.com",
+    "cv": "/CV.pdf",
+    "links": {
+      "github": "https://github.com/samarth-kamble",
+      "linkedin": "https://www.linkedin.com/in/samarthkamble/",
+      "x": "https://x.com/Samarth_Kamble7",
+      "repository": "https://github.com/samarth-kamble/portfolio"
+    }
+  },
+  "experiences": [
+    {
+      "id": "zephdroids",
+      "company": "ZephDroids UAVs Pvt. Ltd.",
+      "role": "Software Engineer Intern",
+      "start": "2026-09",
+      "description": "Contributing to AI/ML model development by annotating training images and optimizing a text detection pipeline with GPU-based processing. Built a warehouse inventory dashboard reconciling drone-collected inventory data with WMS records, implemented SQL-based data management (Excel uploads, parsing, server-side pagination), developed a mobile app connecting to drones over SSH for remote access and launch operations, and deployed/maintained apps on Microsoft Azure (App Service, Azure SQL, Azure Blob Storage).",
+      "projects": [
+        "Warehouse Inventory Dashboard",
+        "Drone SSH Mobile App",
+        "GPU Text Detection Pipeline"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "echo",
+      "name": "Echo – AI Customer Support SaaS Platform",
+      "company": "Personal (Aug. 2025 – Dec. 2025)",
+      "description": "Multi-tenant AI customer support platform built with Next.js, Node.js, PostgreSQL, Drizzle, and OpenAI, enabling businesses to create and embed custom AI chatbots with RAG, streaming responses, human-agent escalation, RBAC, and tenant isolation.",
+      "tags": ["Next.js", "AI / RAG", "PostgreSQL"],
+      "link": "https://echo-chatbot-chi.vercel.app/"
+    },
+    {
+      "id": "shortlink",
+      "name": "ShortLink – Distributed URL Shortener & Analytics Platform",
+      "company": "Personal (Nov. 2026)",
+      "description": "Distributed URL-shortening system built with Java, Spring Boot, and PostgreSQL, featuring NGINX load balancing, Snowflake ID generation with Base62 encoding, Redis and Caffeine caching, horizontal database sharding via consistent hashing, Apache Kafka click-event analytics, Redis rate limiting, JWT auth, and Docker.",
+      "tags": ["Java", "Spring Boot", "Distributed Systems"],
+      "link": "https://shortlink-six-nu.vercel.app/"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Software Engineering Job Simulation",
+      "event": "Hewlett Packard Enterprise (Forage)",
+      "date": "2024",
+      "description": "Completed the Hewlett Packard Enterprise Software Engineering Job Simulation on Forage."
+    },
+    {
+      "title": "Advanced Software Engineering Job Simulation",
+      "event": "Walmart (Forage)",
+      "date": "2024",
+      "description": "Completed the Walmart Advanced Software Engineering Job Simulation on Forage."
+    },
+    {
+      "title": "Postman API Fundamentals Student Expert",
+      "event": "Postman",
+      "date": "2024",
+      "description": "Certified Postman API Fundamentals Student Expert."
+    },
+    {
+      "title": "B.Tech in Information Technology (CGPA: 8.08/10)",
+      "event": "Vishwakarma Institute of Technology, Pune",
+      "date": "Nov. 2022 – June 2026",
+      "description": "Bachelor of Technology in Information Technology from Vishwakarma Institute of Technology, Pune."
+    }
+  ],
+  "skills": {
+    "Languages": ["JavaScript", "TypeScript", "Java", "Python", "SQL"],
+    "AI / ML": ["LLM Integration", "RAG", "OpenAI API", "PyTorch", "YOLO"],
+    "Backend": [
+      "NestJS",
+      "Express.js",
+      "Spring Boot",
+      "REST APIs",
+      "Prisma",
+      "Drizzle"
+    ],
+    "Databases & Distributed Systems": [
+      "PostgreSQL",
+      "MySQL",
+      "Redis",
+      "Apache Kafka",
+      "NGINX",
+      "Database Sharding",
+      "Caching"
+    ],
+    "Cloud & Tools": ["Microsoft Azure", "Docker", "Git"],
+    "Core Concepts": ["OOP", "DBMS", "System Design"]
+  },
+  "system": {
+    "hostname": "samarthkamble",
+    "defaultAppearance": "dark",
+    "defaultWallpaper": "synthwave",
+    "wallpapers": [
+      {
+        "id": "synthwave",
+        "name": "Synthwave",
+        "src": "/wallpapers/synthwave.jpg"
+      },
+      {
+        "id": "mountains",
+        "name": "Mountains",
+        "src": "/wallpapers/mountains.jpg",
+        "isLight": true
+      },
+      {
+        "id": "dusk",
+        "name": "Dusk",
+        "gradient": "linear-gradient(160deg, #2b1055 0%, #7597de 55%, #f6b2a8 100%)"
+      },
+      {
+        "id": "ocean",
+        "name": "Ocean",
+        "gradient": "linear-gradient(200deg, #0f2027 0%, #203a43 45%, #2c7a8c 100%)"
+      },
+      {
+        "id": "sunrise",
+        "name": "Sunrise",
+        "gradient": "linear-gradient(180deg, #f9d5a7 0%, #f6a192 50%, #b06ab3 100%)",
+        "isLight": true
+      },
+      {
+        "id": "graphite",
+        "name": "Graphite",
+        "gradient": "radial-gradient(circle at 30% 20%, #4b4b52 0%, #1c1c1f 70%)"
+      }
+    ],
+    "welcome": {
+      "title": "Welcome 👋",
+      "body": "Double-click an icon to open it, or press ⌘K to search."
+    }
+  }
+}
