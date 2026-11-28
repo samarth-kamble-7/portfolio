@@ -42,6 +42,7 @@ export const folderIds = [
   "documents",
   "downloads",
   "projects",
+  "tech-stack",
   "trash",
 ] as const;
 
@@ -56,7 +57,51 @@ const folderIcons: Record<FolderId, StaticImageData> = {
   documents: DocumentsFolderIcon,
   downloads: DownloadsFolderIcon,
   projects: FolderIcon,
+  "tech-stack": FolderIcon,
   trash: FolderIcon,
+};
+
+const TECH_ICON_SLUGS = new Set([
+  "javascript",
+  "typescript",
+  "java",
+  "python",
+  "sql",
+  "llm-integration",
+  "rag",
+  "openai-api",
+  "pytorch",
+  "yolo",
+  "nestjs",
+  "express-js",
+  "spring-boot",
+  "rest-apis",
+  "prisma",
+  "drizzle",
+  "postgresql",
+  "mysql",
+  "redis",
+  "apache-kafka",
+  "nginx",
+  "database-sharding",
+  "caching",
+  "microsoft-azure",
+  "docker",
+  "git",
+  "oop",
+  "dbms",
+  "system-design",
+]);
+
+const toSkillSlug = (skill: string) =>
+  skill
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const getTechIconPath = (skill: string) => {
+  const slug = toSkillSlug(skill);
+  return TECH_ICON_SLUGS.has(slug) ? `/tech/${slug}.svg` : "/tech/default.svg";
 };
 
 export const isLocation = (value?: string): value is Location =>
@@ -66,8 +111,11 @@ export const isLocation = (value?: string): value is Location =>
 export const getTagFromLocation = (location: Location) =>
   location.startsWith("tag:") ? location.slice(4) : null;
 
-export const getFolderName = (id: FolderId, username: string) =>
-  id === "home" ? username : id[0].toUpperCase() + id.slice(1);
+export const getFolderName = (id: FolderId, username: string) => {
+  if (id === "home") return username;
+  if (id === "tech-stack") return "Tech Stack";
+  return id[0].toUpperCase() + id.slice(1);
+};
 
 export const getLocationTitle = (location: Location, username: string) =>
   getTagFromLocation(location) ?? getFolderName(location as FolderId, username);
@@ -85,7 +133,11 @@ export const folderEntry = (id: FolderId, username: string): FileEntry => ({
   open: { type: "folder", location: id },
 });
 
-export const buildFileEntries = ({ profile, projects }: PortfolioContent) => {
+export const buildFileEntries = ({
+  profile,
+  projects,
+  skills,
+}: PortfolioContent) => {
   const cv: FileEntry = {
     id: "cv",
     name: "CV.pdf",
@@ -139,7 +191,25 @@ export const buildFileEntries = ({ profile, projects }: PortfolioContent) => {
     open: { type: "app", app: app.id },
   }));
 
-  return { cv, about, projects: projectEntries, applications };
+  const techStack = Object.entries(skills).flatMap<FileEntry>(
+    ([group, items]) =>
+      items.map((skill) => ({
+        id: `skill-${toSkillSlug(skill)}`,
+        name: skill,
+        kind: group,
+        icon: getTechIconPath(skill),
+        canTrash: false,
+        canRename: false,
+        open: { type: "none" },
+        info: {
+          subtitle: group,
+          description: `${skill} — ${group}`,
+          tags: [group],
+        },
+      }))
+  );
+
+  return { cv, about, projects: projectEntries, applications, techStack };
 };
 
 export type FileEntries = ReturnType<typeof buildFileEntries>;
@@ -169,6 +239,7 @@ export const listLocation = (
           "documents",
           "downloads",
           "projects",
+          "tech-stack",
         ] as const
       ).map((id) => folderEntry(id, username));
     case "recents":
@@ -179,6 +250,7 @@ export const listLocation = (
       return visible([
         entries.about,
         folderEntry("projects", username),
+        folderEntry("tech-stack", username),
         entries.cv,
       ]);
     case "documents":
@@ -186,6 +258,8 @@ export const listLocation = (
       return visible([entries.cv]);
     case "projects":
       return visible(entries.projects);
+    case "tech-stack":
+      return entries.techStack;
     case "trash":
       return [entries.cv, entries.about, ...entries.projects].filter((e) =>
         trashed.includes(e.id)

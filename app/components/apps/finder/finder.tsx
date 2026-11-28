@@ -57,6 +57,7 @@ const getSidebarSections = (
       { id: "documents", label: "Documents", symbol: "doc" },
       { id: "downloads", label: "Downloads", symbol: "arrow-down-circle" },
       { id: "projects", label: "Projects", symbol: "folder" },
+      { id: "tech-stack", label: "Tech Stack", symbol: "folder" },
     ],
   },
   {

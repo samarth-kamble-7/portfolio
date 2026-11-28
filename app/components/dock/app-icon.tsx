@@ -13,7 +13,12 @@ interface AppIconProps {
 
 const AppIcon: React.FC<AppIconProps> = ({ icon, className }) => {
   const { isDark } = useSystem();
-  const src = "dark" in icon ? (isDark ? icon.dark : icon.light) : icon;
+  const src =
+    typeof icon === "object" && "dark" in icon
+      ? isDark
+        ? icon.dark
+        : icon.light
+      : icon;
 
   return (
     <Image

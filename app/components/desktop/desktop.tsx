@@ -45,7 +45,12 @@ const Desktop: React.FC = () => {
 
   const entries = useMemo(() => {
     const { cv, about } = buildFileEntries(content);
-    return [folderEntry("projects", content.profile.username), cv, about];
+    return [
+      folderEntry("projects", content.profile.username),
+      folderEntry("tech-stack", content.profile.username),
+      cv,
+      about,
+    ];
   }, [content]);
 
   const visibleEntries = entries
