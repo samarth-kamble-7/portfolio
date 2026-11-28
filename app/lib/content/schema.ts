@@ -14,6 +14,7 @@ export const portfolioSchema = z.object({
   profile: z.object({
     name: z.string().min(1),
     initials: z.string().min(1).max(3),
+    avatar: z.string().optional(),
     username: z.string().min(1),
     role: z.string(),
     summary: z.string(),

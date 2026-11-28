@@ -6,6 +6,7 @@
   "profile": {
     "name": "Samarth Kamble",
     "initials": "SK",
+    "avatar": "/avatar.jpg",
     "username": "samarth",
     "role": "Software Engineer",
     "summary": "Software Engineer focused on backend and AI application development, with hands-on experience building LLM-powered platforms, RAG pipelines, and scalable distributed systems.",
@@ -146,6 +147,9 @@
     "welcome": {
       "title": "Welcome 👋",
       "body": "Double-click an icon to open it, or press ⌘K to search."
+    },
+    "browser": {
+      "homepage": "https://www.github.com/samarth-kamble/"
     }
   }
 }

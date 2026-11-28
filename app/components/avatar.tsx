@@ -1,11 +1,27 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { cn } from "../lib/utils";
 import { useContent } from "../context/content-context";
 
 const Avatar: React.FC<{ className?: string }> = ({ className }) => {
-  const { initials } = useContent().profile;
+  const { initials, avatar, name } = useContent().profile;
+
+  if (avatar) {
+    return (
+      <Image
+        src={avatar}
+        alt={name}
+        width={96}
+        height={96}
+        className={cn(
+          "shrink-0 rounded-full object-cover object-[50%_25%]",
+          className
+        )}
+      />
+    );
+  }
 
   return (
     <div

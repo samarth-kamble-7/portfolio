@@ -7,7 +7,7 @@ import { useSystem } from "../../context/system-context";
 import BootScreen from "./boot-screen";
 import LockScreen from "./lock-screen";
 import { SESSION_KEYS } from "../../lib/constants";
-import { writeStorage } from "../../lib/storage";
+import { readStorage, writeStorage } from "../../lib/storage";
 import { useNotifications } from "../../context/notification-context";
 import { useContent } from "../../context/content-context";
 
@@ -19,12 +19,19 @@ const PowerScreen: React.FC = () => {
   const { notify } = useNotifications();
 
   const finishBoot = () => {
-    writeStorage(SESSION_KEYS.booted, true, "session");
+    setPower("locked");
+  };
+
+  const unlock = () => {
+    const firstBoot = !readStorage(SESSION_KEYS.booted, false, "session");
+    if (firstBoot) {
+      writeStorage(SESSION_KEYS.booted, true, "session");
+      setTimeout(
+        () => notify(system.welcome.title, system.welcome.body),
+        WELCOME_DELAY_MS
+      );
+    }
     setPower("on");
-    setTimeout(
-      () => notify(system.welcome.title, system.welcome.body),
-      WELCOME_DELAY_MS
-    );
   };
 
   return (
@@ -39,7 +46,7 @@ const PowerScreen: React.FC = () => {
           transition={{ duration: 0.5 }}
         >
           {power === "booting" && <BootScreen onDone={finishBoot} />}
-          {power === "locked" && <LockScreen onUnlock={() => setPower("on")} />}
+          {power === "locked" && <LockScreen onUnlock={unlock} />}
           {power === "sleeping" && (
             <div
               className="h-full bg-black"
