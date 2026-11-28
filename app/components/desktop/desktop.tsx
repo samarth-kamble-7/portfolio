@@ -8,6 +8,7 @@ import React, {
   useState,
 } from "react";
 import DesktopIcon from "./desktop-icon";
+import DesktopWidgets from "./desktop-widgets";
 import AppIcon from "../dock/app-icon";
 import ContextMenu, { useContextMenu } from "../context-menu";
 import QuickLook, { toQuickLookItem } from "../quick-look/quick-look";
@@ -167,6 +168,8 @@ const Desktop: React.FC = () => {
         }
         onClose={() => setIsQuickLookOpen(false)}
       />
+
+      <DesktopWidgets />
     </div>
   );
 };
